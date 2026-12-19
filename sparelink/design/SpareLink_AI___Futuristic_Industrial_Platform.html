@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpareLink AI — Futuristic Industrial Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070c;
+      --bg-elevated: #0b0f19;
+      --surface: rgba(15, 21, 35, 0.72);
+      --surface-solid: #0f1523;
+      --surface-hover: rgba(24, 34, 56, 0.85);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(34, 211, 238, 0.35);
+      --text: #e2e8f0;
+      --text-bright: #f8fafc;
+      --silver: #cbd5e1;
+      --muted: #8494ad;
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.12);
+      --blue: #3b82f6;
+      --violet: #8b5cf6;
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text-bright); margin: 0; letter-spacing: -0.025em; }
+    .mono { font-family: var(--font-mono); }
+
+    /* Ambient Cinematic Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.08), transparent 38%),
+        radial-gradient(circle at 82% 22%, rgba(139, 92, 246, 0.09), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(59, 130, 246, 0.06), transparent 45%);
+    }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 85%);
+    }
+    #app { position: relative; z-index: 1; min-height: 100vh; }
+
+    /* Glass Surfaces & Buttons */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-cyan {
+      background: linear-gradient(135deg, #22d3ee, #0891b2);
+      color: #031018;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(34, 211, 238, 0.25);
+    }
+    .btn-cyan:hover { box-shadow: 0 8px 30px rgba(34, 211, 238, 0.4); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-bright);
+      border-color: var(--border);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--border-strong); }
+    .btn-green { background: var(--green); color: #03140c; font-weight: 700; }
+    .btn-amber { background: var(--amber); color: #160e02; font-weight: 700; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-cyan { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.25); }
+    .b-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .b-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.28); }
+    .b-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.28); }
+    .b-slate { background: rgba(148, 163, 184, 0.1); color: var(--silver); border: 1px solid var(--border); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(5, 8, 15, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-bright);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    /* Landing Page */
+    .land-nav {
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 7, 12, 0.72);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-hex {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(139,92,246,0.25));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan); font-family: var(--font-display); font-weight: 700; font-size: 14px;
+    }
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 58px 36px 48px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: 50px;
+      line-height: 1.07;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 15%, #cbd5e1 65%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 16px 0 18px;
+    }
+    .hero-visual {
+      position: relative;
+      height: 390px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.12), rgba(139, 92, 246, 0.06) 55%, rgba(11, 15, 25, 0.9) 85%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(34, 211, 238, 0.25);
+      animation: spinSlow 24s linear infinite;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .core-part {
+      width: 124px; height: 124px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1e293b, #090d16);
+      border: 2px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.2), inset 0 0 24px rgba(139, 92, 246, 0.25);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 3;
+      animation: floatPart 4.5s ease-in-out infinite;
+    }
+    @keyframes floatPart { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    .node-tag {
+      position: absolute;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(11, 15, 25, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-bright);
+      display: flex; align-items: center; gap: 6px;
+      z-index: 4;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* Workspace Shell */
+    .ws-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 248px;
+      background: rgba(8, 11, 19, 0.92);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.22s ease;
+    }
+    .sidebar.collapsed { width: 74px; }
+    .sidebar.collapsed .sb-hide { display: none; }
+    .sb-head {
+      height: 66px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-nav { padding: 14px 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .sb-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--silver);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .sb-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .sb-item.active {
+      background: linear-gradient(90deg, rgba(34,211,238,0.16), rgba(59,130,246,0.08));
+      border-color: rgba(34, 211, 238, 0.35);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .sb-item.cta-item {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.32);
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .ws-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 66px;
+      padding: 0 26px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 11, 19, 0.78);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .ws-content { padding: 26px 28px 44px; max-width: 1160px; width: 100%; margin: 0 auto; }
+
+    /* Scanning Frame */
+    .dropzone {
+      border: 2px dashed rgba(34, 211, 238, 0.35);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(15, 21, 35, 0.55);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .dropzone:hover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.06); }
+    .scan-preview {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: #070b13;
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scan-laser {
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+      box-shadow: 0 0 12px #22d3ee;
+      animation: scanMove 2.4s ease-in-out infinite;
+    }
+    @keyframes scanMove { 0%,100% { top: 10%; } 50% { top: 88%; } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    /* Popover & Modal */
+    .notif-wrap { position: relative; }
+    .notif-pop {
+      position: absolute; top: 44px; right: 0; width: 320px;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      border-radius: 14px; box-shadow: 0 20px 44px rgba(0,0,0,0.6);
+      display: none; z-index: 60; overflow: hidden;
+    }
+    .notif-pop.open { display: block; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(3, 5, 10, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 90;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: 100%; max-width: 520px; padding: 24px; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px;
+      background: #0f172a; color: #f8fafc;
+      padding: 12px 16px; border-radius: 12px; font-size: 13px;
+      border: 1px solid rgba(34, 211, 238, 0.35); border-left: 4px solid var(--cyan);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5); z-index: 100; display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 20px; }
+      .hero-title { font-size: 36px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+  <div id="app"></div>
+
+  <!-- Privacy-Protected Contact SpareLink Team Modal -->
+  <div class="modal-bg" id="contactModal">
+    <div class="glass modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge b-cyan">Privacy Protected</span>
+          <h3>Contact SpareLink Team</h3>
+        </div>
+        <button class="btn btn-glass btn-sm" onclick="closeContactModal()">Close</button>
+      </div>
+      <div id="contactModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    const KEY = 'sparelink_futuristic_v1';
+    const ICONS = {
+      cam: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`,
+      shield: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+      bell: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+      lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`,
+      menu: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`
+    };
+
+    const SEED = {
+      view: 'landing', // 'landing' | 'auth' | 'workspace'
+      authMode: 'login',
+      wsTab: 'overview',
+      sidebarCollapsed: false,
+      currentFactoryId: 'fac-a',
+      factories: [
+        { id: 'fac-a', name: 'Apex Precision Gears Pvt. Ltd.', area: 'Bhosari MIDC', city: 'Pune', regId: 'MH-PNQ-4821', verified: true },
+        { id: 'fac-b', name: 'Sahyadri Bearings & Drives Ltd.', area: 'Chakan MIDC', city: 'Pune', regId: 'MH-CHK-9014', verified: true },
+        { id: 'fac-c', name: 'Deccan Robotics & Stamping', area: 'Pimpri Industrial Area', city: 'Pune', regId: 'MH-PMP-3310', verified: false }
+      ],
+      photos: [
+        { id: 'p1', label: 'Bearing_Housing_Front.jpg', quality: 'good', reason: 'Sharp focus & clear stamped code' }
+      ],
+      aiDraft: {
+        partName: 'Deep Groove Ball Bearing',
+        brand: 'SKF',
+        model: 'SKF 6205',
+        dimensions: '25 x 52 x 15 mm',
+        confirmed: false
+      },
+      requests: [
+        {
+          id: 'req-1',
+          requesterId: 'fac-a',
+          partName: 'Deep Groove Ball Bearing',
+          brand: 'SKF',
+          model: 'SKF 6205',
+          dimensions: '25 x 52 x 15 mm',
+          status: 'Response Received',
+          broadcastCount: 2,
+          responses: [
+            {
+              id: 'resp-1',
+              factoryId: 'fac-b',
+              partName: 'Sealed Deep Groove Ball Bearing',
+              brand: 'SKF',
+              model: 'SKF 6205-2RS',
+              dimensions: '25 x 52 x 15 mm',
+              photoLabel: 'Chakan_Store_6205_2RS.jpg',
+              availableConfirmed: true,
+              contactStatus: 'Not Requested'
+            }
+          ]
+        }
+      ],
+      notifications: [
+        { id: 'n1', title: 'Available Part Uploaded', body: 'Sahyadri Bearings (Chakan MIDC) responded to SKF 6205.', unread: true, tab: 'compare' },
+        { id: 'n2', title: 'AI Dimension Check Needed', body: 'Verify 2RS seal clearance before SpareLink contact.', unread: true, tab: 'compare' }
+      ]
+    };
+
+    let state = (() => {
+      try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch(e) {}
+      return JSON.parse(JSON.stringify(SEED));
+    })();
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+    function fac(id) { return state.factories.find(f => f.id === id) || state.factories[0]; }
+    function curFac() { return fac(state.currentFactoryId); }
+    function go(view, tab) { state.view = view; if (tab) state.wsTab = tab; save(); render(); }
+
+    function addSamplePhoto(quality) {
+      if (quality === 'blurry') {
+        state.photos.push({
+          id: 'p-' + Date.now(),
+          label: 'LowLight_Blurry_Part.jpg',
+          quality: 'warning',
+          reason: 'Motion blur & low exposure detected around stamped model code. Upload a clearer, well-lit photo.'
+        });
+        toast('Photo quality warning: Blurry or dark image detected');
+      } else {
+        state.photos.push({
+          id: 'p-' + Date.now(),
+          label: 'Sharp_Nameplate_' + (state.photos.length + 1) + '.jpg',
+          quality: 'good',
+          reason: 'High clarity · Stamped marking legible'
+        });
+        toast('Simulated AI extracted: Deep Groove Ball Bearing · SKF 6205');
+      }
+      save(); render();
+    }
+
+    function removePhoto(id) {
+      state.photos = state.photos.filter(p => p.id !== id);
+      save(); render();
+    }
+
+    function broadcastRequest() {
+      const me = curFac();
+      if (!me.verified) return toast('Only verified factories can broadcast requests.');
+      const d = state.aiDraft;
+      d.partName = document.getElementById('edName').value.trim() || d.partName;
+      d.brand = document.getElementById('edBrand').value.trim() || d.brand;
+      d.model = document.getElementById('edModel').value.trim() || d.model;
+      d.dimensions = document.getElementById('edDim').value.trim() || d.dimensions;
+      if (!d.dimensions) return toast('Please enter component dimensions before broadcasting.');
+      d.confirmed = true;
+      state.requests.unshift({
+        id: 'req-' + Date.now(),
+        requesterId: me.id,
+        partName: d.partName,
+        brand: d.brand,
+        model: d.model,
+        dimensions: d.dimensions,
+        status: 'Broadcasted to Verified Factories',
+        broadcastCount: state.factories.filter(f => f.verified && f.id !== me.id).length,
+        responses: []
+      });
+      state.notifications.unshift({
+        id: 'n-' + Date.now(),
+        title: `Broadcasted ${d.model}`,
+        body: `Sent to verified factories. Awaiting part photos.`,
+        unread: true,
+        tab: 'overview'
+      });
+      save();
+      toast('Request confirmed & broadcasted to verified factories');
+      go('workspace', 'overview');
+    }
+
+    function uploadResponderPhoto(reqId) {
+      const me = curFac();
+      if (!me.verified) return toast('Factory verification required to respond.');
+      const req = state.requests.find(r => r.id === reqId);
+      if (!req) return;
+      req.status = 'Response Received';
+      req.responses.unshift({
+        id: 'resp-' + Date.now(),
+        factoryId: me.id,
+        partName: req.partName,
+        brand: req.brand,
+        model: req.model + '-2RS',
+        dimensions: req.dimensions,
+        photoLabel: me.area.split(' ')[0] + '_Available_Part.jpg',
+        availableConfirmed: true,
+        contactStatus: 'Not Requested'
+      });
+      save();
+      toast('Available part photo uploaded & availability confirmed');
+      go('workspace', 'compare');
+    }
+
+    function openContactModal(reqId, respId) {
+      const req = state.requests.find(r => r.id === reqId) || state.requests[0];
+      const resp = req.responses.find(x => x.id === respId) || req.responses[0];
+      const targetFac = fac(resp.factoryId);
+      document.getElementById('contactModalBody').innerHTML = `
+        <div style="padding:14px;border-radius:12px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.25);margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:8px;color:var(--cyan);font-weight:700;margin-bottom:4px;">
+            ${ICONS.lock} Private Factory-to-Factory Mediation
+          </div>
+          <div style="font-size:12.5px;color:var(--silver);">
+            Phone numbers and personal contact details are never exposed. The SpareLink operations team will privately contact <strong>${targetFac.name}</strong> (${targetFac.area}) on your behalf.
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
+          <div>Requested Part: <strong style="color:#fff;">${req.model}</strong></div>
+          <div>Responding Factory: <strong style="color:#fff;">${targetFac.name} (${targetFac.area}, ${targetFac.city})</strong></div>
+          <div>Current Status: <span class="badge ${resp.contactStatus==='SpareLink Team Notified'?'b-green':'b-amber'}">${resp.contactStatus}</span></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-glass" onclick="closeContactModal()">Cancel</button>
+          <button class="btn btn-cyan" onclick="confirmSpareLinkContact('${req.id}','${resp.id}')">Request SpareLink Team Contact</button>
+        </div>
+      `;
+      document.getElementById('contactModal').classList.add('open');
+    }
+    function closeContactModal() { document.getElementById('contactModal').classList.remove('open'); }
+    function confirmSpareLinkContact(reqId, respId) {
+      const req = state.requests.find(r => r.id === reqId);
+      const resp = req?.responses.find(x => x.id === respId);
+      if (resp) resp.contactStatus = 'SpareLink Team Notified';
+      save();
+      closeContactModal();
+      toast('SpareLink team notified. They will contact the factory owner privately.');
+      render();
+    }
+
+    function registerFactory(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const area = document.getElementById('regArea').value.trim();
+      const city = document.getElementById('regCity').value.trim();
+      const regId = document.getElementById('regCode').value.trim();
+      if (!name || !area || !regId) return toast('Complete all required factory fields');
+      const nf = { id: 'fac-' + Date.now(), name, area, city: city || 'Pune', regId, verified: false };
+      state.factories.push(nf);
+      state.currentFactoryId = nf.id;
+      save();
+      toast('Factory registered — Verification Pending');
+      go('workspace', 'verification');
+    }
+
+    function approveVerification() {
+      curFac().verified = true;
+      save();
+      toast('Factory verification approved!');
+      render();
+    }
+
+    function renderLanding() {
+      return `
+        <header class="land-nav">
+          <div class="brand-mark" onclick="go('landing')">
+            <div class="brand-hex">SL</div>
+            <div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:#fff;">SpareLink AI</div>
+              <div style="font-size:10.5px;color:var(--muted);">Industrial Recovery Network</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="btn btn-glass btn-sm" onclick="go('auth')">Factory Login</button>
+            <button class="btn btn-cyan btn-sm" onclick="go('workspace','identify')">${ICONS.cam} Find a Spare Part</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div>
+            <span class="badge b-cyan">AI-POWERED INDUSTRIAL SPARE RECOVERY</span>
+            <h1 class="hero-title">The Right Part. The Right Factory. Faster.</h1>
+            <p style="font-size:15.5px;color:var(--silver);max-width:540px;margin:0 0 28px;">
+              Upload spare-part photographs, verify exact model &amp; dimensions with AI comparison, and connect privately through the SpareLink team with verified nearby factories.
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
+              <button class="btn btn-cyan" onclick="go('workspace','identify')">${ICONS.cam} Find a Spare Part</button>
+              <button class="btn btn-glass" onclick="go('auth')">${ICONS.shield} Factory Login</button>
+            </div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;">
+              <div class="glass" style="padding:12px 16px;border-radius:12px;">
+                <div class="mono" style="font-size:18px;font-weight:700;color:var(--cyan);">${state.factories.filter(f=>f.verified).length} Verified</div>
+                <div style="font-size:11.5px;color:var(--muted);">Active Factory Nodes</div>
+              </div>
+              <div class="glass" style="padding:12px 16px;border-radius:12px;">
+                <div class="mono" style="font-size:18px;font-weight:700;color:var(--green);">Private</div>
+                <div style="font-size:11.5px;color:var(--muted);">SpareLink Team Mediation</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="orbit-ring" style="width:210px;height:210px;"></div>
+            <div class="orbit-ring" style="width:310px;height:310px;animation-direction:reverse;animation-duration:34s;"></div>
+            <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+              <line x1="22%" y1="22%" x2="50%" y2="50%" stroke="rgba(34,211,238,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="78%" y1="24%" x2="50%" y2="50%" stroke="rgba(139,92,246,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="24%" y1="78%" x2="50%" y2="50%" stroke="rgba(16,185,129,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="78%" y1="76%" x2="50%" y2="50%" stroke="rgba(34,211,238,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            </svg>
+            <div class="node-tag" style="top:16%;left:8%;"><span class="dot-green"></span> Bhosari MIDC</div>
+            <div class="node-tag" style="top:18%;right:8%;"><span class="dot-green"></span> Chakan MIDC</div>
+            <div class="node-tag" style="bottom:16%;left:10%;"><span class="dot-green"></span> Pimpri Unit</div>
+            <div class="node-tag" style="bottom:18%;right:8%;"><span class="dot-green"></span> Talegaon Node</div>
+            <div class="core-part">
+              <div class="mono" style="font-size:11px;color:var(--cyan);font-weight:700;">SKF 6205</div>
+              <div style="font-size:10px;color:var(--silver);margin-top:2px;">25x52x15mm</div>
+              <span class="badge b-green" style="margin-top:6px;font-size:9.5px;padding:2px 7px;">AI Verified</span>
+            </div>
+          </div>
+        </section>
+
+        <section style="max-width:1200px;margin:0 auto;padding:10px 36px 56px;">
+          <div class="grid-3">
+            <div class="glass" style="padding:20px;">
+              <span class="badge b-cyan">01 · AI Vision &amp; Quality</span>
+              <h3 style="margin:10px 0 6px;font-size:16px;">Photo Quality &amp; Part Extraction</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:0;">Detects blurry or dark photos immediately, extracts part name, brand, and model, and lets owners edit before broadcasting.</p>
+            </div>
+            <div class="glass" style="padding:20px;">
+              <span class="badge b-amber">02 · Side-by-Side Match</span>
+              <h3 style="margin:10px 0 6px;font-size:16px;">Dimension &amp; Model Warnings</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:0;">Compares requested vs. available spare parts side by side and highlights model or dimension differences before confirmation.</p>
+            </div>
+            <div class="glass" style="padding:20px;">
+              <span class="badge b-green">03 · Privacy Protected</span>
+              <h3 style="margin:10px 0 6px;font-size:16px;">SpareLink Team Mediation</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:0;">Factory phone numbers stay hidden. Verified factories connect privately through the SpareLink operations team.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAuth() {
+      return `
+        <header class="land-nav">
+          <div class="brand-mark" onclick="go('landing')">
+            <div class="brand-hex">SL</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:#fff;">SpareLink AI</div>
+          </div>
+          <button class="btn btn-glass btn-sm" onclick="go('landing')">← Back to Landing</button>
+        </header>
+        <div style="max-width:520px;margin:48px auto;padding:0 20px;">
+          <div class="glass" style="padding:28px;">
+            <div style="display:flex;gap:8px;margin-bottom:20px;">
+              <button class="btn ${state.authMode==='login'?'btn-cyan':'btn-glass'} btn-sm" onclick="state.authMode='login';render();">Factory Login</button>
+              <button class="btn ${state.authMode==='register'?'btn-cyan':'btn-glass'} btn-sm" onclick="state.authMode='register';render();">Register Factory</button>
+            </div>
+            ${state.authMode === 'login' ? `
+              <h2 style="margin-bottom:6px;">Factory Workspace Login</h2>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">Only verified factories can broadcast or respond to spare-part requests.</p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${state.factories.map(f => `
+                  <div class="glass" style="padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:12px;">
+                    <div>
+                      <div style="font-weight:600;color:#fff;">${f.name}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${f.area}, ${f.city} · ${f.regId}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="badge ${f.verified?'b-green':'b-amber'}">${f.verified?'Verified':'Pending'}</span>
+                      <button class="btn btn-cyan btn-sm" onclick="state.currentFactoryId='${f.id}';go('workspace','overview');">Enter</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <h2 style="margin-bottom:6px;">Register New Factory</h2>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">New registrations enter Verification Pending until reviewed.</p>
+              <form onsubmit="registerFactory(event)" style="display:flex;flex-direction:column;gap:12px;">
+                <div><label style="font-size:12px;color:var(--silver);">Factory Name</label><input class="input" id="regName" placeholder="e.g. Kalyani Precision Forge" required /></div>
+                <div class="grid-2">
+                  <div><label style="font-size:12px;color:var(--silver);">Industrial Area</label><input class="input" id="regArea" placeholder="Chakan MIDC" required /></div>
+                  <div><label style="font-size:12px;color:var(--silver);">City</label><input class="input" id="regCity" value="Pune" required /></div>
+                </div>
+                <div><label style="font-size:12px;color:var(--silver);">Factory Registration / GST ID</label><input class="input mono" id="regCode" placeholder="MH-CHK-2026" required /></div>
+                <button type="submit" class="btn btn-cyan">Submit for Verification</button>
+              </form>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkspace() {
+      const me = curFac();
+      const t = state.wsTab;
+      const unread = state.notifications.filter(n => n.unread).length;
+      const navItems = [
+        { id: 'identify', label: 'Find Spare Part', icon: ICONS.cam, cta: true },
+        { id: 'overview', label: 'Overview & Requests', icon: ICONS.shield },
+        { id: 'incoming', label: 'Incoming Broadcasts', icon: ICONS.bell },
+        { id: 'compare', label: 'AI Side-by-Side Match', icon: ICONS.alert },
+        { id: 'verification', label: 'Factory Verification', icon: ICONS.lock }
+      ];
+
+      let body = '';
+      if (t === 'overview') {
+        body = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px;">
+            <div>
+              <h1 style="font-size:24px;">Welcome, ${me.name}</h1>
+              <p style="font-size:13px;color:var(--muted);margin:4px 0 0;">${me.area}, ${me.city} · Approved SpareLink AI Workflow</p>
+            </div>
+            <button class="btn btn-cyan" onclick="go('workspace','identify')">${ICONS.cam} Find Spare Part</button>
+          </div>
+
+          ${!me.verified ? `
+            <div class="glass" style="padding:16px;border-color:rgba(245,158,11,0.4);background:var(--amber-dim);margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div><strong style="color:var(--amber);">Verification Pending</strong> — Only verified factories can broadcast or respond to spare-part requests.</div>
+              <button class="btn btn-amber btn-sm" onclick="go('workspace','verification')">View Verification Status</button>
+            </div>
+          ` : ''}
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            ${state.requests.map(r => `
+              <div class="glass" style="padding:20px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <strong style="font-size:16px;color:#fff;">${r.partName}</strong>
+                    <span class="mono badge b-cyan">${r.model}</span>
+                    <span class="badge b-slate">${r.dimensions}</span>
+                  </div>
+                  <span class="badge ${r.responses.length?'b-green':'b-cyan'}">${r.status}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">
+                  Broadcasted to ${r.broadcastCount} verified factories · Privacy protection active (no phone numbers exposed)
+                </div>
+                ${r.responses.map(resp => {
+                  const rf = fac(resp.factoryId);
+                  return `
+                    <div style="padding:14px;border-radius:12px;background:rgba(5,8,15,0.65);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                      <div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <strong style="color:#fff;">${rf.name}</strong>
+                          <span style="font-size:12px;color:var(--muted);">(${rf.area}, ${rf.city})</span>
+                          <span class="badge b-green">Availability Confirmed</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--silver);margin-top:4px;">Uploaded: <span class="mono">${resp.model}</span> (${resp.dimensions})</div>
+                      </div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-glass btn-sm" onclick="go('workspace','compare')">AI Compare</button>
+                        <button class="btn btn-cyan btn-sm" onclick="openContactModal('${r.id}','${resp.id}')">${ICONS.lock} Contact SpareLink Team</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      else if (t === 'identify') {
+        const hasWarn = state.photos.some(p => p.quality === 'warning');
+        body = `
+          <div style="margin-bottom:18px;">
+            <h1 style="font-size:24px;">AI Spare-Part Identification</h1>
+            <p style="font-size:13px;color:var(--muted);margin:4px 0 0;">Upload spare-part photographs, check photo quality, edit AI details, and enter dimensions.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="glass" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3>1. Upload Spare-Part Photos</h3>
+                <span class="badge b-cyan">Multi-Photo</span>
+              </div>
+              <label class="dropzone" style="display:block;margin-bottom:12px;">
+                <div style="color:var(--cyan);margin-bottom:6px;">${ICONS.cam}</div>
+                <div style="font-weight:600;color:#fff;">Drag &amp; drop spare-part photos here</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px;">Or click to upload · Supports multiple angles &amp; nameplates</div>
+                <input type="file" accept="image/*" multiple hidden onchange="addSamplePhoto('good')" />
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button class="btn btn-glass btn-sm" onclick="addSamplePhoto('good')">+ Test Sharp Photo</button>
+                <button class="btn btn-glass btn-sm" onclick="addSamplePhoto('blurry')">+ Test Blurry / Dark Photo</button>
+              </div>
+
+              ${hasWarn ? `
+                <div style="padding:12px;border-radius:12px;background:var(--amber-dim);border:1px solid rgba(245,158,11,0.35);margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;gap:6px;color:var(--amber);font-weight:700;font-size:12.5px;">${ICONS.alert} Photo Quality Warning</div>
+                  <div style="font-size:12px;color:var(--text);margin-top:3px;">One or more photos are blurry, dark, or unclear. Replace the flagged photo for reliable matching.</div>
+                </div>
+              ` : ''}
+
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+                ${state.photos.map(p => `
+                  <div class="scan-preview" style="border-color:${p.quality==='warning'?'var(--amber)':'rgba(34,211,238,0.45)'};">
+                    <div class="scan-laser"></div>
+                    <div style="padding:10px;text-align:center;z-index:2;">
+                      <span class="badge ${p.quality==='warning'?'b-amber':'b-green'}" style="margin-bottom:6px;">${p.quality==='warning'?'Low Quality':'Clear'}</span>
+                      <div class="mono" style="font-size:11px;color:#fff;word-break:break-all;">${p.label}</div>
+                      <div style="display:flex;gap:6px;justify-content:center;margin-top:8px;">
+                        <button class="btn btn-glass btn-sm" onclick="removePhoto('${p.id}')">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3>2. Verify AI Details &amp; Dimensions</h3>
+                <span class="badge b-amber">Simulated AI Demo</span>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Review simulated identification results, edit any incorrect fields, and confirm dimensions before broadcasting.</p>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div><label style="font-size:12px;color:var(--silver);">Part Name</label><input class="input" id="edName" value="${state.aiDraft.partName}" /></div>
+                <div class="grid-2">
+                  <div><label style="font-size:12px;color:var(--silver);">Brand</label><input class="input" id="edBrand" value="${state.aiDraft.brand}" /></div>
+                  <div><label style="font-size:12px;color:var(--silver);">Model / Part Code</label><input class="input mono" id="edModel" value="${state.aiDraft.model}" /></div>
+                </div>
+                <div>
+                  <label style="font-size:12px;color:var(--cyan);font-weight:600;">Required Dimensions (Inner x Outer x Width)</label>
+                  <input class="input mono" id="edDim" value="${state.aiDraft.dimensions}" placeholder="e.g. 25 x 52 x 15 mm" />
+                </div>
+                <div style="padding:12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);font-size:12px;color:var(--silver);">
+                  Confirming will broadcast this request to all verified factories on the SpareLink network.
+                </div>
+                <button class="btn btn-cyan" onclick="broadcastRequest()">Confirm &amp; Broadcast Request</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      else if (t === 'incoming') {
+        const inc = state.requests.filter(r => r.requesterId !== me.id);
+        body = `
+          <div style="margin-bottom:18px;">
+            <h1 style="font-size:24px;">Incoming Broadcasts</h1>
+            <p style="font-size:13px;color:var(--muted);margin:4px 0 0;">Upload photographs of your available part for AI side-by-side comparison before confirming.</p>
+          </div>
+          ${inc.length === 0 ? `
+            <div class="glass" style="padding:24px;">
+              No incoming broadcasts for <strong>${me.name}</strong>. Switch to <strong>Sahyadri Bearings</strong> in the top bar to respond to Factory A's request.
+            </div>
+          ` : inc.map(r => `
+            <div class="glass" style="padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:16px;color:#fff;">${r.partName}</strong>
+                  <span class="mono badge b-cyan">${r.model}</span>
+                  <span class="badge b-slate">${r.dimensions}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">From ${fac(r.requesterId).area} · Private identity protected</div>
+              </div>
+              <button class="btn btn-cyan" onclick="uploadResponderPhoto('${r.id}')">${ICONS.cam} Upload Available Part Photo &amp; Confirm</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (t === 'compare') {
+        const req = state.requests[0];
+        const resp = req.responses[0];
+        const rf = resp ? fac(resp.factoryId) : null;
+        const modelExact = resp && resp.model === req.model;
+        body = `
+          <div style="margin-bottom:18px;">
+            <h1 style="font-size:24px;">AI Side-by-Side Part Matching</h1>
+            <p style="font-size:13px;color:var(--muted);margin:4px 0 0;">Comparing requested spare part against responding factory's uploaded photograph &amp; specs.</p>
+          </div>
+
+          ${!resp ? `<div class="glass" style="padding:24px;">No factory response uploaded yet.</div>` : `
+            <div class="glass" style="padding:16px;border-color:${modelExact?'rgba(16,185,129,0.4)':'rgba(245,158,11,0.45)'};background:${modelExact?'var(--green-dim)':'var(--amber-dim)'};margin-bottom:18px;">
+              <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:${modelExact?'var(--green)':'var(--amber)'};">
+                ${ICONS.alert} ${modelExact ? 'Verified Exact Model & Dimensions' : 'Model Variant Difference Detected — Technical Check Advised'}
+              </div>
+              <div style="font-size:12.5px;color:var(--text);margin-top:4px;">
+                ${modelExact ? 'All compared specifications match.' : `Requested <strong>${req.model}</strong> vs. Available <strong>${resp.model}</strong> (2RS rubber seal variant). Dimensions match (${req.dimensions}), verify housing seal clearance.`}
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:18px;">
+              <div class="glass" style="padding:20px;">
+                <span class="badge b-cyan" style="margin-bottom:10px;">Requested Part</span>
+                <div class="scan-preview" style="margin-bottom:14px;">
+                  <div class="scan-laser"></div>
+                  <div style="text-align:center;">
+                    <div class="mono" style="color:var(--cyan);font-weight:700;">${req.model}</div>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Bearing_Housing_Front.jpg</div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                  <div>Part Name: <strong style="color:#fff;">${req.partName}</strong></div>
+                  <div>Brand: <strong style="color:var(--green);">${req.brand} (Match)</strong></div>
+                  <div>Model: <strong class="mono" style="color:var(--amber);">${req.model}</strong></div>
+                  <div>Dimensions: <strong class="mono" style="color:var(--green);">${req.dimensions} (Match)</strong></div>
+                </div>
+              </div>
+
+              <div class="glass" style="padding:20px;">
+                <span class="badge b-green" style="margin-bottom:10px;">Available Part · ${rf.name}</span>
+                <div class="scan-preview" style="margin-bottom:14px;border-color:rgba(16,185,129,0.45);">
+                  <div style="text-align:center;">
+                    <div class="mono" style="color:var(--green);font-weight:700;">${resp.model}</div>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">${resp.photoLabel}</div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                  <div>Part Name: <strong style="color:#fff;">${resp.partName}</strong></div>
+                  <div>Brand: <strong style="color:var(--green);">${resp.brand} (Match)</strong></div>
+                  <div>Model: <strong class="mono" style="color:var(--amber);">${resp.model} (Difference)</strong></div>
+                  <div>Dimensions: <strong class="mono" style="color:var(--green);">${resp.dimensions} (Match)</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass" style="padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="font-weight:600;color:#fff;">${rf.name} · ${rf.area}, ${rf.city}</div>
+                <div style="font-size:12px;color:var(--muted);">Phone numbers stay private. Contact is mediated by the SpareLink team.</div>
+              </div>
+              <button class="btn btn-cyan" onclick="openContactModal('${req.id}','${resp.id}')">${ICONS.lock} Contact SpareLink Team</button>
+            </div>
+          `}
+        `;
+      }
+
+      else if (t === 'verification') {
+        body = `
+          <div style="margin-bottom:18px;">
+            <h1 style="font-size:24px;">Factory Verification</h1>
+            <p style="font-size:13px;color:var(--muted);margin:4px 0 0;">Only verified factories can broadcast spare-part requests or confirm availability.</p>
+          </div>
+          <div class="glass" style="padding:24px;max-width:640px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <div>
+                <h3 style="font-size:18px;">${me.name}</h3>
+                <div style="font-size:12.5px;color:var(--muted);">${me.area}, ${me.city} · Reg ID: <span class="mono">${me.regId}</span></div>
+              </div>
+              <span class="badge ${me.verified?'b-green':'b-amber'}">${me.verified?'Verified Factory':'Verification Pending'}</span>
+            </div>
+            <p style="font-size:13px;color:var(--silver);margin-bottom:18px;">
+              ${me.verified
+                ? 'Your factory credentials have been verified. You can broadcast spare-part requests and respond to incoming notifications.'
+                : 'Your factory registration is currently under review. You cannot participate in spare-part requests until verification is completed.'}
+            </p>
+            ${!me.verified ? `<button class="btn btn-green" onclick="approveVerification()">Simulate Verification Approval</button>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="ws-shell">
+          <aside class="sidebar ${state.sidebarCollapsed?'collapsed':''}">
+            <div class="sb-head">
+              <div class="brand-mark" onclick="go('landing')">
+                <div class="brand-hex">SL</div>
+                <div class="sb-hide" style="font-family:var(--font-display);font-weight:700;font-size:15px;color:#fff;">SpareLink AI</div>
+              </div>
+              <button class="btn btn-glass btn-sm" onclick="state.sidebarCollapsed=!state.sidebarCollapsed;save();render();">${ICONS.menu}</button>
+            </div>
+            <div class="sb-nav">
+              ${navItems.map(it => `
+                <button class="sb-item ${t===it.id?'active':''} ${it.cta?'cta-item':''}" onclick="go('workspace','${it.id}')">
+                  <span style="display:flex;align-items:center;gap:10px;">${it.icon}<span class="sb-hide">${it.label}</span></span>
+                </button>
+              `).join('')}
+            </div>
+          </aside>
+
+          <div class="ws-main">
+            <header class="topbar">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="badge ${me.verified?'b-green':'b-amber'}">${me.verified?'Verified':'Verification Pending'}</span>
+                <select class="select" style="width:auto;" onchange="state.currentFactoryId=this.value;save();render();">
+                  ${state.factories.map(f => `<option value="${f.id}" ${f.id===me.id?'selected':''}>${f.name} (${f.verified?'Verified':'Pending'})</option>`).join('')}
+                </select>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="notif-wrap">
+                  <button class="btn btn-glass btn-sm" onclick="document.getElementById('notifPop').classList.toggle('open')">
+                    ${ICONS.bell} <span class="badge b-cyan" style="padding:1px 6px;">${unread}</span>
+                  </button>
+                  <div class="notif-pop" id="notifPop">
+                    <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-weight:600;display:flex;justify-content:space-between;">
+                      <span>Notifications</span>
+                      <button class="btn btn-glass btn-sm" onclick="state.notifications.forEach(n=>n.unread=false);save();render();">Clear</button>
+                    </div>
+                    ${state.notifications.map(n => `
+                      <div style="padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;" onclick="state.notifications.find(x=>x.id==='${n.id}').unread=false;go('workspace','${n.tab}');">
+                        <div style="font-weight:600;font-size:12.5px;color:#fff;">${n.title}</div>
+                        <div style="font-size:11.5px;color:var(--muted);">${n.body}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                <button class="btn btn-glass btn-sm" onclick="go('landing')">Landing</button>
+              </div>
+            </header>
+            <main class="ws-content">${body}</main>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.view === 'landing') app.innerHTML = renderLanding();
+      else if (state.view === 'auth') app.innerHTML = renderAuth();
+      else app.innerHTML = renderWorkspace();
+    }
+
+    render();
+  </script>
+</body>
+</html>
