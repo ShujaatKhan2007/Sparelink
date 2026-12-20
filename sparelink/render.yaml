@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sparelink-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GATEPASS_SECRET
+        generateValue: true
+      # Authority login for reviewing factory documents. Change the password before going live.
+      - key: AUTHORITY_USERNAME
+        value: authority
+      - key: AUTHORITY_PASSWORD
+        value: SpareLink@Auth2026
